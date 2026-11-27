@@ -1,0 +1,35 @@
+id = "wxml-zed"
+name = "WXML & WXSS (WeChat Mini Program)"
+version = "0.1.0"
+schema_version = 1
+description = "Full WXML, WXSS, and WXS syntax highlighting and Language Server (completions, hover, go-to-definition, diagnostics, rpx support) for Zed."
+repository = "https://github.com/lasteinsa/wxml-zed"
+authors = ["Rubi"]
+themes = []
+icon_themes = []
+languages = ["languages/wxml", "languages/wxss", "languages/wxs"]
+capabilities = []
+
+[lib]
+kind = "Rust"
+version = "0.7.0"
+
+[grammars.wxml]
+repository = "https://github.com/BlockLune/tree-sitter-wxml"
+rev = "997bd575d9d03669baaf2f097031828c039f43c4"
+
+[grammars.css]
+repository = "https://github.com/tree-sitter/tree-sitter-css"
+rev = "c0d581e32d183a536731ed6c3a72758b27e20411"
+
+[grammars.javascript]
+repository = "https://github.com/tree-sitter/tree-sitter-javascript"
+rev = "3a837b6f3658ca3618f2022f8707e29739c91364"
+
+[language_servers.wxml-lsp]
+name = "WXML & WXSS Language Server"
+languages = ["WXML", "WXSS"]
+
+[language_servers.wxml-lsp.language_ids]
+WXML = "wxml"
+WXSS = "wxss"

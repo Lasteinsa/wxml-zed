@@ -1,0 +1,21 @@
+{
+  "name": "wxml-lsp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/server.ts --bundle --platform=node --main-fields=module,main --format=cjs --outfile=dist/server.cjs",
+    "test": "esbuild src/__tests__/lsp.test.ts --bundle --platform=node --main-fields=module,main --format=cjs --outfile=dist/lsp.test.cjs && node --test dist/lsp.test.cjs && rm -f dist/lsp.test.cjs"
+  },
+  "dependencies": {
+    "vscode-css-languageservice": "^6.3.2",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}
